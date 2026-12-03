@@ -18,11 +18,18 @@ and then re-tallies
 comparing against OEIS where OEIS has the term and against this project's
 values for n >= 19.
 
+With --counts it instead reads the per-combo table
+combo_class_counts_s2_s23.csv.gz (no archive needed).  It checks (1) and
+redoes the totals, and also checks L(n) = sum_m C(n,m) L_FPF(m) against
+A005432.  This is how n = 22 and n = 23 are checked: their output trees
+(about 1.65 and 2.88 billion classes) are too large to publish here.
+
 Usage:
   python verify_outputs.py --n 21 --tar parallel_sn_21.tar.xz
   python verify_outputs.py --n 21                    # tree at ./21/
   python verify_outputs.py --n 2-17 --tar parallel_sn_1_17.tar.xz
   python verify_outputs.py --n 21 --root some/dir --csv counts_21.csv
+  python verify_outputs.py --n 2-23 --counts combo_class_counts_s2_s23.csv.gz
 
 --root is the directory that CONTAINS the per-n directories (<root>/<n>/...);
 it defaults to this script's directory, and parallel_sn_topt/<n>/ (the layout
@@ -31,11 +38,14 @@ passes.
 """
 import argparse
 import csv
+import gzip
+import io
 import re
 import sys
 import tarfile
 import time
 from collections import defaultdict
+from math import comb
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -45,14 +55,15 @@ NUM_TRANSITIVE = {2: 1, 3: 2, 4: 5, 5: 5, 6: 16, 7: 7, 8: 50, 9: 34,
                   10: 45, 11: 8, 12: 301, 13: 9, 14: 63, 15: 104, 16: 1954,
                   17: 10, 18: 983, 19: 8, 20: 1117, 21: 164, 22: 59, 23: 7}
 
-# A000638: OEIS through n=18; n=19..21 computed by this project.
+# A000638: OEIS through n=18; n=19..23 computed by this project.
 A000638 = {0: 1, 1: 1, 2: 2, 3: 4, 4: 11, 5: 19, 6: 56, 7: 96, 8: 296,
            9: 554, 10: 1593, 11: 3094, 12: 10723, 13: 20832, 14: 75154,
            15: 159129, 16: 686165, 17: 1466358, 18: 7274651,
-           19: 16745233, 20: 104994596, 21: 245393739}
+           19: 16745233, 20: 104994596, 21: 245393739,
+           22: 1897942692, 23: 4778140665}
 A000638_OEIS_MAX = 18
 
-# A116693 (labelled FPF subgroups of S_n), OEIS through n=18; n=19..21 from
+# A116693 (labelled FPF subgroups of S_n), OEIS through n=18; n=19..23 from
 # this project.
 A116693 = {2: 1, 3: 2, 4: 15, 5: 50, 6: 874, 7: 3515, 8: 94638, 9: 634630,
            10: 18368060, 11: 149965474, 12: 7392944314, 13: 61596293433,
@@ -60,7 +71,22 @@ A116693 = {2: 1, 3: 2, 4: 15, 5: 50, 6: 874, 7: 3515, 8: 94638, 9: 634630,
            17: 47868661342996788, 18: 6066544790946772416,
            19: 84018278813226053237,
            20: 15346960414746000263759,
-           21: 226997825369382551513614}
+           21: 226997825369382551513614,
+           22: 59166108069716776824453146,
+           23: 1011153025808622760941059059}
+
+# A005432 (labelled subgroups of S_n), OEIS through n=18; n=19..23 from this
+# project.  L(n) = sum_m C(n,m) * L_FPF(m), with L_FPF(0) = 1, L_FPF(1) = 0.
+A005432 = {0: 1, 1: 1, 2: 2, 3: 6, 4: 30, 5: 156, 6: 1455, 7: 11300,
+           8: 151221, 9: 1694723, 10: 29594446, 11: 404126228,
+           12: 10594925360, 13: 175238308453, 14: 5651774693595,
+           15: 117053117995400, 16: 5320744503742316,
+           17: 125889331236297288, 18: 7598016157515302757,
+           19: 211617083874387340422,
+           20: 18255021894055495567796,
+           21: 575368155943196927537588,
+           22: 67880544672875318567833873,
+           23: 2457537393280033448339161806}
 
 DEDUPED_RE = re.compile(rb"^# deduped:\s*(\d+)", re.M)
 CLASS_SUM_RE = re.compile(rb"^# class_sum:\s*(\d+)", re.M)
@@ -182,6 +208,22 @@ def iter_tar(tar_path, ns):
 
 # ----------------------------------------------------------------- main ---
 
+def iter_counts(csv_path, ns):
+    """Rows of a combo_class_counts CSV (.csv or .csv.gz) as scan results.
+
+    The table holds only the headers, so each combo's line count is taken to
+    be its '# deduped:' value and the header/line check passes trivially.
+    """
+    raw = gzip.open(csv_path, "rb") if csv_path.suffix == ".gz" else csv_path.open("rb")
+    with io.TextIOWrapper(raw, encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            n = int(row["n"])
+            if n not in ns:
+                continue
+            ded, cs = int(row["classes"]), int(row["labelled_sum"])
+            yield n, row["partition"], row["combo"], (ded, cs, ded)
+
+
 def parse_ns(spec):
     if "-" in spec:
         lo, hi = spec.split("-")
@@ -195,12 +237,16 @@ def main():
     ap.add_argument("--root", type=Path, default=HERE)
     ap.add_argument("--tar", type=Path, help="read a .tar.xz instead of a tree")
     ap.add_argument("--csv", type=Path, help="write n,partition,combo,classes,labelled_sum")
+    ap.add_argument("--counts", type=Path,
+                    help="read a combo_class_counts CSV(.gz) instead of output files")
     args = ap.parse_args()
     ns = parse_ns(args.n)
     t0 = time.time()
 
     seen = {n: {} for n in ns}          # n -> {(part, combo): (ded, cs, lines)}
-    if args.tar:
+    if args.counts:
+        src = iter_counts(args.counts, set(ns))
+    elif args.tar:
         src = iter_tar(args.tar, set(ns))
     else:
         src = ((n, p, c, r) for n in ns for p, c, r in iter_dir(args.root, n))
@@ -209,6 +255,7 @@ def main():
 
     ok_all = True
     rows = []
+    l_fpf_of = {0: 1, 1: 0}
     for n in ns:
         files = seen[n]
         expect = expected_files(n)
@@ -253,6 +300,17 @@ def main():
             print(f"   [{src_tag} A116693: {'OK' if match else 'MISMATCH'}]")
         else:
             print(f"  L_FPF({n}) = {l_fpf:,}")
+        if not no_cs:
+            l_fpf_of[n] = l_fpf
+        # L(n) needs L_FPF(m) for every m <= n.  Use this run's value where
+        # there is one, else the A116693 table above.
+        known = {m: l_fpf_of.get(m, A116693.get(m)) for m in range(n + 1)}
+        if n in A005432 and n in l_fpf_of and None not in known.values():
+            l_n = sum(comb(n, m) * known[m] for m in range(n + 1))
+            src_tag = "OEIS" if n <= A000638_OEIS_MAX else "project"
+            match = l_n == A005432[n]
+            n_ok &= match
+            print(f"  L({n})     = {l_n:,}   [{src_tag} A005432: {'OK' if match else 'MISMATCH'}]")
         print(f"  {'PASS' if n_ok else 'FAIL'}\n")
         ok_all &= n_ok
         for (p, c), (ded, cs, lines) in sorted(files.items()):

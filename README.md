@@ -1,17 +1,19 @@
 # Lifting
 
 Enumeration of the conjugacy classes of subgroups of the symmetric group
-`S_n`, extending [OEIS A000638](https://oeis.org/A000638) by three terms:
-`a(19)`, `a(20)` and `a(21)` are first computed here. The same build also
+`S_n`, extending [OEIS A000638](https://oeis.org/A000638) by five terms:
+`a(19)` through `a(23)` are first computed here. The same build also
 produces the labelled counts [A005432](https://oeis.org/A005432) (all
 subgroups of `S_n`, conjugates counted separately) and
 [A116693](https://oeis.org/A116693) (the fixed-point-free part), which serve
-as an independent cross-check and give three new terms of each sequence.
+as an independent cross-check and give five new terms of each sequence.
 
-All data and code are archived on Zenodo:
+The data for `n ≤ 21` and the code are archived on Zenodo:
 [doi:10.5281/zenodo.23198808](https://doi.org/10.5281/zenodo.23198808)
 (latest version; the current version, 1.1, is
 [10.5281/zenodo.23221877](https://doi.org/10.5281/zenodo.23221877)).
+The `n = 22` and `n = 23` results are published here as per-combo counts
+(see [Data](#data) and [n = 22 and n = 23](#n--22-and-n--23)).
 
 ## Results
 
@@ -23,6 +25,8 @@ All data and code are archived on Zenodo:
 | 19 | **16,745,233**      | 9,470,582       | new (this build)                        |
 | 20 | **104,994,596**     | 88,249,363      | new (this build)                        |
 | 21 | **245,393,739**     | 140,399,143     | new (this build)                        |
+| 22 | **1,897,942,692**   | 1,652,548,953   | new (two independent builds agree)      |
+| 23 | **4,778,140,665**   | 2,880,197,973   | new (one build)                         |
 
 `FPF(n)` is the number of conjugacy classes of subgroups of `S_n` with no
 fixed point. Every class of `S_{n-1}` gives a class of `S_n` fixing the
@@ -38,6 +42,8 @@ which is as far as OEIS goes:
 | 19 | 84,018,278,813,226,053,237            | 211,617,083,874,387,340,422           |
 | 20 | 15,346,960,414,746,000,263,759        | 18,255,021,894,055,495,567,796        |
 | 21 | 226,997,825,369,382,551,513,614       | 575,368,155,943,196,927,537,588       |
+| 22 | 59,166,108,069,716,776,824,453,146    | 67,880,544,672,875,318,567,833,873    |
+| 23 | 1,011,153,025,808,622,760,941,059,059 | 2,457,537,393,280,033,448,339,161,806 |
 
 `L(n) = Σ_m C(n,m) · L_FPF(m)`, and `L_FPF(n)` is the sum, over the FPF
 classes `H`, of the class size `[S_n : N_{S_n}(H)]`.
@@ -82,6 +88,31 @@ classes in the wrong place.
    combos of `n` independently, and checks that each output file exists and
    that its `# deduped:` header equals its number of representatives. It then
    re-adds `FPF(n)` and `L_FPF(n)`. Every archive linked below passes it.
+
+### n = 22 and n = 23
+
+The `n = 22` and `n = 23` output trees hold about 1.65 and 2.88 billion
+class representatives, which is too large to publish here. Their headers are
+published instead, in `combo_class_counts_s2_s23.csv.gz`. Checks 1, 2 and 6
+cover them as for smaller `n`, applied to the headers. In addition:
+
+* **`n = 22`: two independent builds.** The June 2026 reference tree (built
+  2026-06 with that month's code and caches) and the published build (built
+  2026-07, with 47,505 of its 352,857 combos on the identity routes,
+  which did not exist in June) agree **combo by combo** on both
+  `# deduped:` and `# class_sum:` for all 352,857 combos. In the June tree, every one of the 1,897,942,691 class
+  representatives for `n = 2..22` was also checked to have orbits of exactly
+  its combo's block sizes (check 5), and no representative was found
+  listed twice.
+* **`n = 23`: one build.** `n = 23` has been built once, by the same
+  campaign as the published `n = 22` (finished 2026-08-02). Its total was
+  re-counted by the scheduler from the output tree and by an independent
+  header sum, and they agree exactly. No second build of `n = 23` exists
+  yet, so treat `a(23)` as less firmly established than `a(22)`.
+* **Labelled consistency.** For each `n`, the class-size sums `L_FPF(m)`,
+  `m ≤ n`, from the published headers give `L(n) = Σ_m C(n,m) · L_FPF(m)`.
+  This matches A005432 exactly for every `n ≤ 18` and gives the `n = 22`, `23`
+  values above. `verify_outputs.py --counts` recomputes all of this.
 
 ## Method
 
@@ -181,7 +212,7 @@ authoritative. Header order varies between engines.
 | `parallel_sn_19.tar.xz` | 19 | 9,470,582 | repo root |
 | `parallel_sn_20.tar.xz` | 20 | 88,249,363 | [release `s20-results`](https://github.com/jeff87654/Lifting/releases/tag/s20-results) |
 | `parallel_sn_21.tar.xz` | 21 | 140,399,143 | [release `s21-results`](https://github.com/jeff87654/Lifting/releases/tag/s21-results) |
-| `combo_class_counts_s2_s21.csv.gz` | 2–21 | per combo | repo root |
+| `combo_class_counts_s2_s23.csv.gz` | 2–23 | per combo | repo root |
 
 Everything above is also archived permanently on Zenodo,
 [doi:10.5281/zenodo.23198808](https://doi.org/10.5281/zenodo.23198808). There
@@ -190,10 +221,15 @@ the n = 20 and n = 21 archives are split into 64 MiB pieces; rejoin them with
 against `SHA256SUMS`.
 
 The archives for `n ≤ 19` predate the labelled harvest and carry no
-`# class_sum:` headers. `combo_class_counts_s2_s21.csv.gz` lists every FPF
-combo for `n = 2..21` with its class count and labelled sum, taken from the
+`# class_sum:` headers. `combo_class_counts_s2_s23.csv.gz` lists all
+1,285,176 FPF combos for `n = 2..23` with their class counts and labelled
+sums (columns `n,partition,combo,classes,labelled_sum`), taken from the
 published build. It is enough to re-add every total above without
-downloading the large archives.
+downloading the large archives. Its rows for `n ≤ 21` are byte-identical to
+the earlier `combo_class_counts_s2_s21.csv.gz`, which it replaces.
+
+There are no generator archives for `n = 22` and `n = 23` (see
+[n = 22 and n = 23](#n--22-and-n--23)).
 
 ### Verifying a release
 
@@ -210,6 +246,14 @@ For each `n` this prints the number of expected, missing and extra combos,
 header/line mismatches, `FPF(n)`, `a(n) = FPF(n) + a(n-1)` and `L_FPF(n)`,
 each compared against OEIS or the values above, and exits non-zero on any
 failure.
+
+To check every total for `n = 2..23` from the per-combo table alone (about a
+minute; the combo list is re-enumerated independently and compared with the
+table, and `L(n)` is checked against A005432):
+
+```sh
+python verify_outputs.py --n 2-23 --counts combo_class_counts_s2_s23.csv.gz
+```
 
 ## Provenance
 
@@ -242,6 +286,15 @@ python -u build_sn_topt.py --n-min 2 --n-max 21 \
 The build is resumable: re-running the same command skips every combo whose
 output file is complete. At the end of each `n` the scheduler re-counts the
 output tree and prints the `FPF(n)`, `a(n)`, `L_FPF(n)` and `L(n)` checks.
+
+The same val0702 campaign then went on to `n = 22` (finished 2026-07-13) and
+`n = 23` (finished 2026-08-02), on the same laptop. While it ran, it took
+patches meant to change speed and robustness only: to the streaming glue and
+identity engines during `n = 22` (among them checkpointed resume), and to the
+two-factor engine and scheduler during `n = 23` (among them a fix for a slow
+group-isomorphism test). Those patches are not in this repository yet; the
+code here is the code that built `n ≤ 21`. The `n = 22` result agrees combo
+by combo with the independent June build.
 
 ## History of the n = 21 value
 
@@ -305,7 +358,7 @@ subgroups of the symmetric groups S_n, n ≤ 21*, Zenodo,
 [doi:10.5281/zenodo.23198808](https://doi.org/10.5281/zenodo.23198808).
 
 The code is released under the MIT License (`LICENSE`). The data — the
-`parallel_sn_*.tar.xz` archives and `combo_class_counts_s2_s21.csv.gz` — is
+`parallel_sn_*.tar.xz` archives and `combo_class_counts_s2_s23.csv.gz` — is
 released under CC BY 4.0 (`LICENSE-DATA`): you may use it for any purpose,
 provided you give credit.
 

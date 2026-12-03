@@ -24,7 +24,9 @@ abstract: >-
   the symmetric groups S_n for n <= 21, with the code that computed them.
   The computation extends OEIS A000638 (a(19) = 16,745,233,
   a(20) = 104,994,596, a(21) = 245,393,739) and A000637, and gives new terms
-  of the labelled sequences A005432 and A116693 for n = 19..21.
+  of the labelled sequences A005432 and A116693 for n = 19..21. The GitHub
+  repository additionally publishes per-combo class counts for n = 22 and
+  n = 23 (a(22) = 1,897,942,692, a(23) = 4,778,140,665).
 keywords:
   - symmetric group
   - conjugacy classes of subgroups
