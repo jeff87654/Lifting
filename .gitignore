@@ -253,3 +253,8 @@ profile_wreath_work/
 !b21_canonical.g
 !b21_support_first.g
 !predict_full_general.py
+
+# C2-tower engine + n = 22 independent check (published 2026-12).
+!run_c2_tower_path.py
+!verification/n22/run_oracle.py
+!verification/n22/*.jsonl

@@ -25,7 +25,7 @@ The `n = 22` and `n = 23` results are published here as per-combo counts
 | 19 | **16,745,233**      | 9,470,582       | new (this build)                        |
 | 20 | **104,994,596**     | 88,249,363      | new (this build)                        |
 | 21 | **245,393,739**     | 140,399,143     | new (this build)                        |
-| 22 | **1,897,942,692**   | 1,652,548,953   | new (two independent builds agree)      |
+| 22 | **1,897,942,692**   | 1,652,548,953   | new (two builds agree, partial recheck)  |
 | 23 | **4,778,140,665**   | 2,880,197,973   | new (one build)                         |
 
 `FPF(n)` is the number of conjugacy classes of subgroups of `S_n` with no
@@ -104,6 +104,14 @@ cover them as for smaller `n`, applied to the headers. In addition:
   representatives for `n = 2..22` was also checked to have orbits of exactly
   its combo's block sizes (check 5), and no representative was found
   listed twice.
+* **`n = 22`: independent recheck (December 2026).** Part of `n = 22` was
+  recomputed by methods the build did not use, as described in
+  [`verification/n22/`](verification/n22/README.md). In 39 sampled combos, a
+  brute-force GAP subgroup lattice matched. In 927 `[2,1]^a ∪ core` cells of
+  the 2-group-glue shape where both historic undercounts lived, the C2-tower
+  engine matched. These cover 360,959,341 classes, or 21.8% of `FPF(22)`.
+  Both the class counts and the labelled sums matched exactly, and nothing
+  disagreed.
 * **`n = 23`: one build.** `n = 23` has been built once, by the same
   campaign as the published `n = 22` (finished 2026-08-02). Its total was
   re-counted by the scheduler from the output tree and by an independent
@@ -294,7 +302,10 @@ identity engines during `n = 22` (among them checkpointed resume), and to the
 two-factor engine and scheduler during `n = 23` (among them a fix for a slow
 group-isomorphism test). Those patches are not in this repository yet; the
 code here is the code that built `n ≤ 21`. The `n = 22` result agrees combo
-by combo with the independent June build.
+by combo with the independent June build. The C2-tower engine
+(`run_c2_tower_path.py`, with `gap_workspace.py`) was added in December 2026
+for the `n = 22` recheck. The `n = 22` build did not use it; this copy is
+the version that ran the recheck, with only local paths changed.
 
 ## History of the n = 21 value
 
@@ -318,6 +329,8 @@ Orchestration
 - `labelled_postpass.py`, `labelled_oracle.g`: labelled-count harvest and an
   independent block-wreath normaliser check.
 - `verify_outputs.py`: verifier for the published data (above).
+- `verification/n22/`: the independent `n = 22` recheck (scripts, sample and
+  per-combo results).
 - `auto_snapshot.py`: development helper that auto-commits edits.
 
 Engines
@@ -348,6 +361,10 @@ Engines
   fiber-product helpers are on the production path.
 - `database/`: transitive-group data and `tg_orders.json`
   (`|T(d,t)|`, used by the router).
+- `run_c2_tower_path.py` (+ `gap_workspace.py`, the shared `-L lifting.ws`
+  startup helper): the C2-tower engine. It counts every `[2,1]^a ∪ core` from
+  one harvest of the core's class list, using orbits on F2-linear
+  configurations. Here it is used only for the `n = 22` recheck.
 - `HCACHE_STREAMING_PROPOSAL.md`: design notes for the streaming H-cache.
 
 ## Citing and license
