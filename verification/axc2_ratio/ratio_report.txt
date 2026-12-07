@@ -1,0 +1,572 @@
+checked 416849 combos X = [2,1] u A, n in 4..23
+HARD-CHECK FAILURES: 0
+
+=== n=4: 1 combos (0 with (2,1)-free A) ===
+  R == 1: 0 (all blocks C2-quotient-free: True)
+  1 < R < 2: 0 (all blocks C2-quotient-free: True)
+  highest R (all X):
+     R=    2.000 RL=    2.000 2grp=True  c=1 maxr=1 A=[2,1] (1->2)
+  highest R with A NOT a 2-group:
+
+=== n=5: 2 combos (2 with (2,1)-free A) ===
+  max block r=1                    n=     1 min=   2.000 med=   2.000 max=     2.000
+  no C2-quot block                 n=     1 min=   1.000 med=   1.000 max=     1.000
+  R == 1: 1 (all blocks C2-quotient-free: True)
+  1 < R < 2: 0 (all blocks C2-quotient-free: True)
+  highest R (all X):
+     R=    2.000 RL=    2.000 2grp=False c=0 maxr=1 A=[3,2] (1->2)
+     R=    1.000 RL=    1.000 2grp=False c=0 maxr=0 A=[3,1] (1->1)
+  highest R with A NOT a 2-group:
+     R=    2.000 RL=    2.000 c=0 maxr=1 A=[3,2] (1->2)
+     R=    1.000 RL=    1.000 c=0 maxr=0 A=[3,1] (1->1)
+
+=== n=6: 6 combos (5 with (2,1)-free A) ===
+  max block r=1                    n=     1 min=   2.000 med=   2.000 max=     2.000
+  max block r=1 / 2-group A        n=     1 min=   2.000 med=   2.000 max=     2.000
+  max block r=2 / 2-group A        n=     2 min=   2.000 med=   4.000 max=     4.000
+  no C2-quot block                 n=     1 min=   1.000 med=   1.000 max=     1.000
+  R == 1: 1 (all blocks C2-quotient-free: True)
+  1 < R < 2: 0 (all blocks C2-quotient-free: True)
+  highest R (all X):
+     R=    4.000 RL=    4.000 2grp=True  c=0 maxr=2 A=[4,3] (1->4)
+     R=    2.000 RL=    3.000 2grp=True  c=2 maxr=1 A=[2,1]_[2,1] (2->4)
+     R=    2.000 RL=    2.000 2grp=True  c=0 maxr=1 A=[4,1] (1->2)
+     R=    2.000 RL=    4.000 2grp=True  c=0 maxr=2 A=[4,2] (1->2)
+     R=    2.000 RL=    2.000 2grp=False c=0 maxr=1 A=[4,5] (1->2)
+     R=    1.000 RL=    1.000 2grp=False c=0 maxr=0 A=[4,4] (1->1)
+  highest R with A NOT a 2-group:
+     R=    2.000 RL=    2.000 c=0 maxr=1 A=[4,5] (1->2)
+     R=    1.000 RL=    1.000 c=0 maxr=0 A=[4,4] (1->1)
+
+=== n=7: 7 combos (5 with (2,1)-free A) ===
+  max block r=1                    n=     3 min=   2.000 med=   2.000 max=     2.000
+  no C2-quot block                 n=     2 min=   1.000 med=   1.000 max=     1.000
+  R == 1: 2 (all blocks C2-quotient-free: True)
+  1 < R < 2: 0 (all blocks C2-quotient-free: True)
+  highest R (all X):
+     R=    2.500 RL=    3.000 2grp=False c=1 maxr=1 A=[2,1]_[3,2] (2->5)
+     R=    2.000 RL=    2.000 2grp=False c=1 maxr=1 A=[2,1]_[3,1] (1->2)
+     R=    2.000 RL=    2.000 2grp=False c=0 maxr=1 A=[5,2] (1->2)
+     R=    2.000 RL=    2.000 2grp=False c=0 maxr=1 A=[5,3] (1->2)
+     R=    2.000 RL=    2.000 2grp=False c=0 maxr=1 A=[5,5] (1->2)
+     R=    1.000 RL=    1.000 2grp=False c=0 maxr=0 A=[5,1] (1->1)
+     R=    1.000 RL=    1.000 2grp=False c=0 maxr=0 A=[5,4] (1->1)
+  highest R with A NOT a 2-group:
+     R=    2.500 RL=    3.000 c=1 maxr=1 A=[2,1]_[3,2] (2->5)
+     R=    2.000 RL=    2.000 c=1 maxr=1 A=[2,1]_[3,1] (1->2)
+     R=    2.000 RL=    2.000 c=0 maxr=1 A=[5,2] (1->2)
+     R=    2.000 RL=    2.000 c=0 maxr=1 A=[5,3] (1->2)
+     R=    2.000 RL=    2.000 c=0 maxr=1 A=[5,5] (1->2)
+     R=    1.000 RL=    1.000 c=0 maxr=0 A=[5,1] (1->1)
+     R=    1.000 RL=    1.000 c=0 maxr=0 A=[5,4] (1->1)
+
+=== n=8: 25 combos (19 with (2,1)-free A) ===
+  max block r=1                    n=    11 min=   2.000 med=   2.000 max=     2.333
+  max block r=2                    n=     4 min=   3.000 med=   4.000 max=     4.000
+  no C2-quot block                 n=     4 min=   1.000 med=   1.000 max=     1.000
+  R == 1: 4 (all blocks C2-quotient-free: True)
+  1 < R < 2: 0 (all blocks C2-quotient-free: True)
+  highest R (all X):
+     R=    4.000 RL=    4.000 2grp=False c=0 maxr=2 A=[6,11] (1->4)
+     R=    4.000 RL=    4.000 2grp=False c=0 maxr=2 A=[6,13] (1->4)
+     R=    4.000 RL=    4.000 2grp=False c=0 maxr=2 A=[6,3] (1->4)
+     R=    3.500 RL=    5.000 2grp=True  c=1 maxr=2 A=[2,1]_[4,3] (4->14)
+     R=    3.000 RL=    5.000 2grp=True  c=1 maxr=2 A=[2,1]_[4,2] (2->6)
+     R=    3.000 RL=    4.000 2grp=False c=0 maxr=2 A=[6,9] (1->3)
+     R=    2.500 RL=    3.000 2grp=True  c=1 maxr=1 A=[2,1]_[4,1] (2->5)
+     R=    2.500 RL=    3.000 2grp=False c=1 maxr=1 A=[2,1]_[4,5] (2->5)
+     R=    2.333 RL=    2.250 2grp=False c=0 maxr=1 A=[3,2]_[3,2] (3->7)
+     R=    2.000 RL=    4.333 2grp=True  c=3 maxr=1 A=[2,1]_[2,1]_[2,1] (4->8)
+     R=    2.000 RL=    2.000 2grp=False c=0 maxr=1 A=[3,1]_[3,2] (1->2)
+     R=    2.000 RL=    2.000 2grp=False c=1 maxr=1 A=[2,1]_[4,4] (1->2)
+  highest R with A NOT a 2-group:
+     R=    4.000 RL=    4.000 c=0 maxr=2 A=[6,11] (1->4)
+     R=    4.000 RL=    4.000 c=0 maxr=2 A=[6,13] (1->4)
+     R=    4.000 RL=    4.000 c=0 maxr=2 A=[6,3] (1->4)
+     R=    3.000 RL=    4.000 c=0 maxr=2 A=[6,9] (1->3)
+     R=    2.500 RL=    3.000 c=1 maxr=1 A=[2,1]_[4,5] (2->5)
+     R=    2.333 RL=    2.250 c=0 maxr=1 A=[3,2]_[3,2] (3->7)
+     R=    2.000 RL=    2.000 c=0 maxr=1 A=[3,1]_[3,2] (1->2)
+     R=    2.000 RL=    2.000 c=1 maxr=1 A=[2,1]_[4,4] (1->2)
+
+=== n=9: 24 combos (17 with (2,1)-free A) ===
+  max block r=1                    n=     8 min=   2.000 med=   2.000 max=     3.000
+  max block r=2                    n=     4 min=   2.000 med=   4.000 max=     5.000
+  no C2-quot block                 n=     5 min=   1.000 med=   1.000 max=     1.000
+  R == 1: 5 (all blocks C2-quotient-free: True)
+  1 < R < 2: 0 (all blocks C2-quotient-free: True)
+  highest R (all X):
+     R=    5.000 RL=    5.000 2grp=False c=0 maxr=2 A=[3,2]_[4,3] (4->20)
+     R=    4.000 RL=    4.000 2grp=False c=0 maxr=2 A=[3,1]_[4,3] (1->4)
+     R=    3.500 RL=    5.000 2grp=False c=0 maxr=2 A=[3,2]_[4,2] (2->7)
+     R=    3.000 RL=    3.000 2grp=False c=0 maxr=1 A=[3,2]_[4,1] (2->6)
+     R=    2.667 RL=    2.250 2grp=False c=0 maxr=1 A=[3,2]_[4,5] (3->8)
+     R=    2.500 RL=    3.000 2grp=False c=1 maxr=1 A=[2,1]_[5,2] (2->5)
+     R=    2.500 RL=    3.000 2grp=False c=1 maxr=1 A=[2,1]_[5,3] (2->5)
+     R=    2.500 RL=    3.000 2grp=False c=1 maxr=1 A=[2,1]_[5,5] (2->5)
+     R=    2.400 RL=    4.333 2grp=False c=2 maxr=1 A=[2,1]_[2,1]_[3,2] (5->12)
+     R=    2.000 RL=    3.000 2grp=False c=2 maxr=1 A=[2,1]_[2,1]_[3,1] (2->4)
+     R=    2.000 RL=    2.000 2grp=False c=0 maxr=1 A=[3,1]_[4,1] (1->2)
+     R=    2.000 RL=    4.000 2grp=False c=0 maxr=2 A=[3,1]_[4,2] (1->2)
+  highest R with A NOT a 2-group:
+     R=    5.000 RL=    5.000 c=0 maxr=2 A=[3,2]_[4,3] (4->20)
+     R=    4.000 RL=    4.000 c=0 maxr=2 A=[3,1]_[4,3] (1->4)
+     R=    3.500 RL=    5.000 c=0 maxr=2 A=[3,2]_[4,2] (2->7)
+     R=    3.000 RL=    3.000 c=0 maxr=1 A=[3,2]_[4,1] (2->6)
+     R=    2.667 RL=    2.250 c=0 maxr=1 A=[3,2]_[4,5] (3->8)
+     R=    2.500 RL=    3.000 c=1 maxr=1 A=[2,1]_[5,2] (2->5)
+     R=    2.500 RL=    3.000 c=1 maxr=1 A=[2,1]_[5,3] (2->5)
+     R=    2.500 RL=    3.000 c=1 maxr=1 A=[2,1]_[5,5] (2->5)
+
+=== n=10: 100 combos (75 with (2,1)-free A) ===
+  max block r=1                    n=    24 min=   2.000 med=   2.000 max=     3.000
+  max block r=1 / 2-group A        n=     2 min=   2.000 med=   2.667 max=     2.667
+  max block r=2                    n=     9 min=   2.000 med=   4.000 max=     5.000
+  max block r=2 / 2-group A        n=    20 min=   2.000 med=   4.000 max=     6.000
+  max block r=3+ / 2-group A       n=    10 min=   2.000 med=   6.000 max=     8.000
+  no C2-quot block                 n=    10 min=   1.000 med=   1.000 max=     1.000
+  R == 1: 10 (all blocks C2-quotient-free: True)
+  1 < R < 2: 0 (all blocks C2-quotient-free: True)
+  highest R (all X):
+     R=    8.000 RL=    8.000 2grp=True  c=0 maxr=3 A=[8,35] (1->8)
+     R=    6.000 RL=    7.000 2grp=True  c=0 maxr=2 A=[4,2]_[4,3] (5->30)
+     R=    6.000 RL=    8.000 2grp=True  c=0 maxr=3 A=[8,11] (1->6)
+     R=    6.000 RL=    8.000 2grp=True  c=0 maxr=3 A=[8,15] (1->6)
+     R=    6.000 RL=    8.000 2grp=True  c=0 maxr=3 A=[8,26] (1->6)
+     R=    6.000 RL=    8.000 2grp=True  c=0 maxr=3 A=[8,29] (1->6)
+     R=    6.000 RL=    8.000 2grp=True  c=0 maxr=3 A=[8,9] (1->6)
+     R=    5.571 RL=    6.333 2grp=True  c=0 maxr=2 A=[4,3]_[4,3] (14->78)
+     R=    5.000 RL=    5.000 2grp=True  c=0 maxr=2 A=[4,1]_[4,3] (4->20)
+     R=    5.000 RL=    5.000 2grp=False c=0 maxr=2 A=[4,3]_[4,5] (4->20)
+     R=    4.000 RL=    4.000 2grp=False c=0 maxr=2 A=[4,3]_[4,4] (1->4)
+     R=    4.000 RL=    4.000 2grp=True  c=0 maxr=2 A=[8,17] (1->4)
+  highest R with A NOT a 2-group:
+     R=    5.000 RL=    5.000 c=0 maxr=2 A=[4,3]_[4,5] (4->20)
+     R=    4.000 RL=    4.000 c=0 maxr=2 A=[4,3]_[4,4] (1->4)
+     R=    4.000 RL=    4.000 c=0 maxr=2 A=[8,24] (1->4)
+     R=    4.000 RL=    4.000 c=0 maxr=2 A=[8,41] (1->4)
+     R=    4.000 RL=    4.000 c=0 maxr=2 A=[8,44] (1->4)
+     R=    4.000 RL=    4.000 c=0 maxr=2 A=[8,47] (1->4)
+     R=    3.500 RL=    5.000 c=0 maxr=2 A=[4,2]_[4,5] (2->7)
+     R=    3.500 RL=    5.000 c=1 maxr=2 A=[2,1]_[6,11] (4->14)
+
+=== n=11: 119 combos (95 with (2,1)-free A) ===
+  max block r=1                    n=    54 min=   2.000 med=   2.000 max=     3.000
+  max block r=2                    n=    25 min=   2.000 med=   4.000 max=     5.000
+  no C2-quot block                 n=    16 min=   1.000 med=   1.000 max=     1.000
+  R == 1: 16 (all blocks C2-quotient-free: True)
+  1 < R < 2: 0 (all blocks C2-quotient-free: True)
+  highest R (all X):
+     R=    5.000 RL=    5.000 2grp=False c=0 maxr=2 A=[4,3]_[5,2] (4->20)
+     R=    5.000 RL=    5.000 2grp=False c=0 maxr=2 A=[4,3]_[5,3] (4->20)
+     R=    5.000 RL=    5.000 2grp=False c=0 maxr=2 A=[4,3]_[5,5] (4->20)
+     R=    5.000 RL=    5.000 2grp=False c=0 maxr=2 A=[3,2]_[6,13] (4->20)
+     R=    4.800 RL=    4.400 2grp=False c=0 maxr=2 A=[3,2]_[6,11] (5->24)
+     R=    4.800 RL=    4.400 2grp=False c=0 maxr=2 A=[3,2]_[6,3] (5->24)
+     R=    4.300 RL=    6.600 2grp=False c=1 maxr=2 A=[2,1]_[3,2]_[4,3] (20->86)
+     R=    4.250 RL=    4.250 2grp=False c=0 maxr=2 A=[3,2]_[6,9] (4->17)
+     R=    4.000 RL=    4.000 2grp=False c=0 maxr=2 A=[4,3]_[5,1] (1->4)
+     R=    4.000 RL=    4.000 2grp=False c=0 maxr=2 A=[4,3]_[5,4] (1->4)
+     R=    4.000 RL=    4.000 2grp=False c=0 maxr=2 A=[3,1]_[6,11] (1->4)
+     R=    4.000 RL=    4.000 2grp=False c=0 maxr=2 A=[3,1]_[6,13] (1->4)
+  highest R with A NOT a 2-group:
+     R=    5.000 RL=    5.000 c=0 maxr=2 A=[4,3]_[5,2] (4->20)
+     R=    5.000 RL=    5.000 c=0 maxr=2 A=[4,3]_[5,3] (4->20)
+     R=    5.000 RL=    5.000 c=0 maxr=2 A=[4,3]_[5,5] (4->20)
+     R=    5.000 RL=    5.000 c=0 maxr=2 A=[3,2]_[6,13] (4->20)
+     R=    4.800 RL=    4.400 c=0 maxr=2 A=[3,2]_[6,11] (5->24)
+     R=    4.800 RL=    4.400 c=0 maxr=2 A=[3,2]_[6,3] (5->24)
+     R=    4.300 RL=    6.600 c=1 maxr=2 A=[2,1]_[3,2]_[4,3] (20->86)
+     R=    4.250 RL=    4.250 c=0 maxr=2 A=[3,2]_[6,9] (4->17)
+
+=== n=12: 269 combos (169 with (2,1)-free A) ===
+  max block r=1                    n=    86 min=   2.000 med=   2.000 max=     3.571
+  max block r=2                    n=    66 min=   2.000 med=   4.000 max=     7.000
+  max block r=3+                   n=     1 min=   6.000 med=   6.000 max=     6.000
+  no C2-quot block                 n=    16 min=   1.000 med=   1.000 max=     1.000
+  R == 1: 16 (all blocks C2-quotient-free: True)
+  1 < R < 2: 0 (all blocks C2-quotient-free: True)
+  highest R (all X):
+     R=    7.000 RL=    7.000 2grp=False c=0 maxr=2 A=[4,3]_[6,11] (16->112)
+     R=    7.000 RL=    7.000 2grp=False c=0 maxr=2 A=[4,3]_[6,3] (16->112)
+     R=    6.778 RL=    6.333 2grp=False c=0 maxr=2 A=[4,3]_[6,13] (18->122)
+     R=    6.600 RL=    7.000 2grp=False c=0 maxr=2 A=[4,3]_[6,9] (10->66)
+     R=    6.250 RL=   17.000 2grp=True  c=1 maxr=4 A=[2,1]_[8,22] (4->25)
+     R=    6.000 RL=    8.000 2grp=False c=0 maxr=3 A=[10,27] (1->6)
+     R=    6.000 RL=    7.000 2grp=False c=0 maxr=2 A=[4,2]_[6,11] (5->30)
+     R=    6.000 RL=    7.000 2grp=False c=0 maxr=2 A=[4,2]_[6,13] (5->30)
+     R=    6.000 RL=    7.000 2grp=False c=0 maxr=2 A=[4,2]_[6,3] (5->30)
+     R=    5.889 RL=    5.727 2grp=False c=0 maxr=2 A=[3,2]_[3,2]_[4,3] (18->106)
+     R=    5.500 RL=    9.000 2grp=True  c=1 maxr=3 A=[2,1]_[8,35] (8->44)
+     R=    5.267 RL=    9.286 2grp=True  c=1 maxr=2 A=[2,1]_[4,2]_[4,3] (30->158)
+  highest R with A NOT a 2-group:
+     R=    7.000 RL=    7.000 c=0 maxr=2 A=[4,3]_[6,11] (16->112)
+     R=    7.000 RL=    7.000 c=0 maxr=2 A=[4,3]_[6,3] (16->112)
+     R=    6.778 RL=    6.333 c=0 maxr=2 A=[4,3]_[6,13] (18->122)
+     R=    6.600 RL=    7.000 c=0 maxr=2 A=[4,3]_[6,9] (10->66)
+     R=    6.000 RL=    8.000 c=0 maxr=3 A=[10,27] (1->6)
+     R=    6.000 RL=    7.000 c=0 maxr=2 A=[4,2]_[6,11] (5->30)
+     R=    6.000 RL=    7.000 c=0 maxr=2 A=[4,2]_[6,13] (5->30)
+     R=    6.000 RL=    7.000 c=0 maxr=2 A=[4,2]_[6,3] (5->30)
+
+=== n=13: 387 combos (268 with (2,1)-free A) ===
+  max block r=1                    n=   131 min=   2.000 med=   2.000 max=     4.000
+  max block r=2                    n=    92 min=   2.000 med=   4.250 max=     8.200
+  max block r=3+                   n=    20 min=   2.000 med=   6.000 max=     9.000
+  no C2-quot block                 n=    25 min=   1.000 med=   1.000 max=     1.000
+  R == 1: 25 (all blocks C2-quotient-free: True)
+  1 < R < 2: 0 (all blocks C2-quotient-free: True)
+  highest R (all X):
+     R=    9.000 RL=    9.000 2grp=False c=0 maxr=3 A=[3,2]_[8,35] (8->72)
+     R=    8.750 RL=   17.000 2grp=False c=0 maxr=4 A=[3,2]_[8,22] (4->35)
+     R=    8.200 RL=    9.286 2grp=False c=0 maxr=2 A=[3,2]_[4,2]_[4,3] (30->246)
+     R=    8.141 RL=    8.579 2grp=False c=0 maxr=2 A=[3,2]_[4,3]_[4,3] (78->635)
+     R=    8.000 RL=    8.000 2grp=False c=0 maxr=3 A=[3,1]_[8,35] (1->8)
+     R=    7.667 RL=    9.000 2grp=False c=0 maxr=3 A=[3,2]_[8,11] (6->46)
+     R=    7.667 RL=    9.000 2grp=False c=0 maxr=3 A=[3,2]_[8,15] (6->46)
+     R=    7.667 RL=    9.000 2grp=False c=0 maxr=3 A=[3,2]_[8,26] (6->46)
+     R=    7.667 RL=    9.000 2grp=False c=0 maxr=3 A=[3,2]_[8,29] (6->46)
+     R=    7.667 RL=    9.000 2grp=False c=0 maxr=3 A=[3,2]_[8,9] (6->46)
+     R=    6.600 RL=    6.600 2grp=False c=0 maxr=2 A=[3,2]_[4,1]_[4,3] (20->132)
+     R=    6.333 RL=    5.727 2grp=False c=0 maxr=2 A=[3,2]_[4,3]_[4,5] (24->152)
+  highest R with A NOT a 2-group:
+     R=    9.000 RL=    9.000 c=0 maxr=3 A=[3,2]_[8,35] (8->72)
+     R=    8.750 RL=   17.000 c=0 maxr=4 A=[3,2]_[8,22] (4->35)
+     R=    8.200 RL=    9.286 c=0 maxr=2 A=[3,2]_[4,2]_[4,3] (30->246)
+     R=    8.141 RL=    8.579 c=0 maxr=2 A=[3,2]_[4,3]_[4,3] (78->635)
+     R=    8.000 RL=    8.000 c=0 maxr=3 A=[3,1]_[8,35] (1->8)
+     R=    7.667 RL=    9.000 c=0 maxr=3 A=[3,2]_[8,11] (6->46)
+     R=    7.667 RL=    9.000 c=0 maxr=3 A=[3,2]_[8,15] (6->46)
+     R=    7.667 RL=    9.000 c=0 maxr=3 A=[3,2]_[8,26] (6->46)
+
+=== n=14: 1197 combos (928 with (2,1)-free A) ===
+  max block r=1                    n=   370 min=   2.000 med=   2.000 max=     4.333
+  max block r=1 / 2-group A        n=     2 min=   3.000 med=   3.444 max=     3.444
+  max block r=2                    n=   350 min=   2.000 med=   4.000 max=     8.200
+  max block r=2 / 2-group A        n=    56 min=   3.500 med=   6.000 max=    10.519
+  max block r=3+                   n=    56 min=   2.000 med=   6.000 max=     9.000
+  max block r=3+ / 2-group A       n=    30 min=   3.500 med=   8.909 max=    15.226
+  no C2-quot block                 n=    64 min=   1.000 med=   1.000 max=     1.000
+  R == 1: 64 (all blocks C2-quotient-free: True)
+  1 < R < 2: 0 (all blocks C2-quotient-free: True)
+  highest R (all X):
+     R=   15.226 RL=   19.000 2grp=True  c=0 maxr=4 A=[4,3]_[8,22] (31->472)
+     R=   10.684 RL=   10.143 2grp=True  c=0 maxr=3 A=[4,3]_[8,35] (76->812)
+     R=   10.519 RL=   11.055 2grp=True  c=0 maxr=2 A=[4,3]_[4,3]_[4,3] (264->2777)
+     R=   10.400 RL=   11.000 2grp=True  c=0 maxr=3 A=[4,2]_[8,35] (15->156)
+     R=   10.231 RL=   12.111 2grp=True  c=0 maxr=2 A=[4,2]_[4,3]_[4,3] (147->1504)
+     R=   10.200 RL=   11.000 2grp=True  c=0 maxr=3 A=[4,3]_[8,11] (40->408)
+     R=   10.048 RL=   10.600 2grp=True  c=0 maxr=3 A=[4,3]_[8,9] (42->422)
+     R=    9.909 RL=   10.600 2grp=True  c=0 maxr=3 A=[4,3]_[8,15] (44->436)
+     R=    9.833 RL=   10.143 2grp=True  c=0 maxr=3 A=[4,3]_[8,26] (48->472)
+     R=    9.833 RL=   10.143 2grp=True  c=0 maxr=3 A=[4,3]_[8,29] (48->472)
+     R=    9.667 RL=   19.000 2grp=True  c=0 maxr=4 A=[4,2]_[8,22] (12->116)
+     R=    9.179 RL=   12.793 2grp=True  c=0 maxr=2 A=[4,2]_[4,2]_[4,3] (39->358)
+  highest R with A NOT a 2-group:
+     R=    9.000 RL=    9.000 c=0 maxr=3 A=[4,5]_[8,35] (8->72)
+     R=    8.750 RL=   17.000 c=0 maxr=4 A=[4,5]_[8,22] (4->35)
+     R=    8.200 RL=    9.286 c=0 maxr=2 A=[4,2]_[4,3]_[4,5] (30->246)
+     R=    8.141 RL=    8.579 c=0 maxr=2 A=[4,3]_[4,3]_[4,5] (78->635)
+     R=    8.000 RL=    8.000 c=0 maxr=3 A=[12,125] (1->8)
+     R=    8.000 RL=    8.000 c=0 maxr=3 A=[12,156] (1->8)
+     R=    8.000 RL=    8.000 c=0 maxr=3 A=[12,185] (1->8)
+     R=    8.000 RL=    8.000 c=0 maxr=3 A=[12,186] (1->8)
+
+=== n=15: 1324 combos (937 with (2,1)-free A) ===
+  max block r=1                    n=   437 min=   2.000 med=   2.500 max=     4.333
+  max block r=2                    n=   390 min=   2.000 med=   4.333 max=     9.066
+  max block r=3+                   n=    52 min=   2.000 med=   6.000 max=     9.000
+  no C2-quot block                 n=    58 min=   1.000 med=   1.000 max=     1.000
+  R == 1: 58 (all blocks C2-quotient-free: True)
+  1 < R < 2: 0 (all blocks C2-quotient-free: True)
+  highest R (all X):
+     R=    9.066 RL=    8.579 2grp=False c=0 maxr=2 A=[3,2]_[4,3]_[6,13] (122->1106)
+     R=    9.000 RL=    8.231 2grp=False c=0 maxr=2 A=[3,2]_[4,3]_[6,11] (128->1152)
+     R=    9.000 RL=    8.231 2grp=False c=0 maxr=2 A=[3,2]_[4,3]_[6,3] (128->1152)
+     R=    9.000 RL=    9.000 2grp=False c=0 maxr=3 A=[5,2]_[8,35] (8->72)
+     R=    9.000 RL=    9.000 2grp=False c=0 maxr=3 A=[5,3]_[8,35] (8->72)
+     R=    9.000 RL=    9.000 2grp=False c=0 maxr=3 A=[5,5]_[8,35] (8->72)
+     R=    8.750 RL=   17.000 2grp=False c=0 maxr=4 A=[5,2]_[8,22] (4->35)
+     R=    8.750 RL=   17.000 2grp=False c=0 maxr=4 A=[5,3]_[8,22] (4->35)
+     R=    8.750 RL=   17.000 2grp=False c=0 maxr=4 A=[5,5]_[8,22] (4->35)
+     R=    8.743 RL=   18.882 2grp=False c=1 maxr=4 A=[2,1]_[3,2]_[8,22] (35->306)
+     R=    8.512 RL=    7.842 2grp=False c=0 maxr=2 A=[3,2]_[4,3]_[6,9] (82->698)
+     R=    8.200 RL=    9.286 2grp=False c=0 maxr=2 A=[4,2]_[4,3]_[5,2] (30->246)
+  highest R with A NOT a 2-group:
+     R=    9.066 RL=    8.579 c=0 maxr=2 A=[3,2]_[4,3]_[6,13] (122->1106)
+     R=    9.000 RL=    8.231 c=0 maxr=2 A=[3,2]_[4,3]_[6,11] (128->1152)
+     R=    9.000 RL=    8.231 c=0 maxr=2 A=[3,2]_[4,3]_[6,3] (128->1152)
+     R=    9.000 RL=    9.000 c=0 maxr=3 A=[5,2]_[8,35] (8->72)
+     R=    9.000 RL=    9.000 c=0 maxr=3 A=[5,3]_[8,35] (8->72)
+     R=    9.000 RL=    9.000 c=0 maxr=3 A=[5,5]_[8,35] (8->72)
+     R=    8.750 RL=   17.000 c=0 maxr=4 A=[5,2]_[8,22] (4->35)
+     R=    8.750 RL=   17.000 c=0 maxr=4 A=[5,3]_[8,22] (4->35)
+
+=== n=16: 3259 combos (2062 with (2,1)-free A) ===
+  max block r=1                    n=   829 min=   2.000 med=   2.667 max=     4.829
+  max block r=2                    n=   940 min=   2.000 med=   5.000 max=    11.973
+  max block r=3+                   n=   195 min=   2.000 med=   7.667 max=    15.226
+  no C2-quot block                 n=    98 min=   1.000 med=   1.000 max=     1.000
+  R == 1: 98 (all blocks C2-quotient-free: True)
+  1 < R < 2: 0 (all blocks C2-quotient-free: True)
+  highest R (all X):
+     R=   15.226 RL=   19.000 2grp=False c=0 maxr=4 A=[6,11]_[8,22] (31->472)
+     R=   15.226 RL=   19.000 2grp=False c=0 maxr=4 A=[6,13]_[8,22] (31->472)
+     R=   15.226 RL=   19.000 2grp=False c=0 maxr=4 A=[6,3]_[8,22] (31->472)
+     R=   12.905 RL=   19.000 2grp=False c=0 maxr=4 A=[6,9]_[8,22] (21->271)
+     R=   11.973 RL=   12.111 2grp=False c=0 maxr=2 A=[4,3]_[4,3]_[6,11] (557->6669)
+     R=   11.973 RL=   12.111 2grp=False c=0 maxr=2 A=[4,3]_[4,3]_[6,3] (557->6669)
+     R=   11.759 RL=   18.391 2grp=False c=0 maxr=4 A=[3,2]_[3,2]_[8,22] (29->341)
+     R=   11.741 RL=   12.793 2grp=False c=0 maxr=2 A=[4,2]_[4,3]_[6,11] (216->2536)
+     R=   11.741 RL=   12.793 2grp=False c=0 maxr=2 A=[4,2]_[4,3]_[6,3] (216->2536)
+     R=   11.647 RL=   11.055 2grp=False c=0 maxr=2 A=[4,3]_[4,3]_[6,13] (624->7268)
+     R=   11.462 RL=   22.368 2grp=True  c=1 maxr=4 A=[2,1]_[4,3]_[8,22] (472->5410)
+     R=   11.427 RL=   12.111 2grp=False c=0 maxr=2 A=[4,2]_[4,3]_[6,13] (234->2674)
+  highest R with A NOT a 2-group:
+     R=   15.226 RL=   19.000 c=0 maxr=4 A=[6,11]_[8,22] (31->472)
+     R=   15.226 RL=   19.000 c=0 maxr=4 A=[6,13]_[8,22] (31->472)
+     R=   15.226 RL=   19.000 c=0 maxr=4 A=[6,3]_[8,22] (31->472)
+     R=   12.905 RL=   19.000 c=0 maxr=4 A=[6,9]_[8,22] (21->271)
+     R=   11.973 RL=   12.111 c=0 maxr=2 A=[4,3]_[4,3]_[6,11] (557->6669)
+     R=   11.973 RL=   12.111 c=0 maxr=2 A=[4,3]_[4,3]_[6,3] (557->6669)
+     R=   11.759 RL=   18.391 c=0 maxr=4 A=[3,2]_[3,2]_[8,22] (29->341)
+     R=   11.741 RL=   12.793 c=0 maxr=2 A=[4,2]_[4,3]_[6,11] (216->2536)
+
+=== n=17: 4888 combos (3564 with (2,1)-free A) ===
+  max block r=1                    n=  1598 min=   2.000 med=   2.667 max=     5.400
+  max block r=2                    n=  1548 min=   2.000 med=   4.800 max=    15.208
+  max block r=3+                   n=   247 min=   2.000 med=   7.667 max=    20.508
+  no C2-quot block                 n=   171 min=   1.000 med=   1.000 max=     1.000
+  R == 1: 171 (all blocks C2-quotient-free: True)
+  1 < R < 2: 0 (all blocks C2-quotient-free: True)
+  highest R (all X):
+     R=   20.508 RL=   22.368 2grp=False c=0 maxr=4 A=[3,2]_[4,3]_[8,22] (472->9680)
+     R=   17.207 RL=   22.368 2grp=False c=0 maxr=4 A=[3,2]_[4,2]_[8,22] (116->1996)
+     R=   15.226 RL=   19.000 2grp=False c=0 maxr=4 A=[3,1]_[4,3]_[8,22] (31->472)
+     R=   15.208 RL=   15.174 2grp=False c=0 maxr=2 A=[3,2]_[4,3]_[4,3]_[4,3] (2777->42234)
+     R=   14.912 RL=   16.413 2grp=False c=0 maxr=2 A=[3,2]_[4,2]_[4,3]_[4,3] (1504->22428)
+     R=   14.486 RL=   18.882 2grp=False c=0 maxr=4 A=[3,2]_[4,1]_[8,22] (35->507)
+     R=   13.897 RL=   18.391 2grp=False c=0 maxr=4 A=[3,2]_[4,5]_[8,22] (39->542)
+     R=   13.493 RL=   12.718 2grp=False c=0 maxr=3 A=[3,2]_[4,3]_[8,35] (812->10956)
+     R=   13.447 RL=   17.113 2grp=False c=0 maxr=2 A=[3,2]_[4,2]_[4,2]_[4,3] (358->4814)
+     R=   13.275 RL=   13.909 2grp=False c=0 maxr=3 A=[3,2]_[4,3]_[8,11] (408->5416)
+     R=   13.142 RL=   13.377 2grp=False c=0 maxr=3 A=[3,2]_[4,3]_[8,9] (422->5546)
+     R=   13.103 RL=   13.909 2grp=False c=0 maxr=3 A=[3,2]_[4,2]_[8,35] (156->2044)
+  highest R with A NOT a 2-group:
+     R=   20.508 RL=   22.368 c=0 maxr=4 A=[3,2]_[4,3]_[8,22] (472->9680)
+     R=   17.207 RL=   22.368 c=0 maxr=4 A=[3,2]_[4,2]_[8,22] (116->1996)
+     R=   15.226 RL=   19.000 c=0 maxr=4 A=[3,1]_[4,3]_[8,22] (31->472)
+     R=   15.208 RL=   15.174 c=0 maxr=2 A=[3,2]_[4,3]_[4,3]_[4,3] (2777->42234)
+     R=   14.912 RL=   16.413 c=0 maxr=2 A=[3,2]_[4,2]_[4,3]_[4,3] (1504->22428)
+     R=   14.486 RL=   18.882 c=0 maxr=4 A=[3,2]_[4,1]_[8,22] (35->507)
+     R=   13.897 RL=   18.391 c=0 maxr=4 A=[3,2]_[4,5]_[8,22] (39->542)
+     R=   13.493 RL=   12.718 c=0 maxr=3 A=[3,2]_[4,3]_[8,35] (812->10956)
+
+=== n=18: 12611 combos (9352 with (2,1)-free A) ===
+  max block r=1                    n=  2671 min=   2.000 med=   3.000 max=     5.830
+  max block r=1 / 2-group A        n=     4 min=   2.000 med=   4.077 max=     4.647
+  max block r=2                    n=  3784 min=   2.000 med=   5.000 max=    15.208
+  max block r=2 / 2-group A        n=   519 min=   2.000 med=   4.000 max=    20.159
+  max block r=3+                   n=   693 min=   2.000 med=   7.667 max=    20.508
+  max block r=3+ / 2-group A       n=  1426 min=   2.000 med=   8.000 max=    32.000
+  no C2-quot block                 n=   255 min=   1.000 med=   1.000 max=     1.250
+  R == 1: 253 (all blocks C2-quotient-free: True)
+  1 < R < 2: 2 (all blocks C2-quotient-free: True)
+     R=1.1053 RL=1.0830 A=[8,32]_[8,32] (19 cls)
+     R=1.2500 RL=1.4706 A=[8,12]_[8,12] (4 cls)
+  highest R (all X):
+     R=   32.000 RL=   32.000 2grp=True  c=0 maxr=5 A=[16,1330] (1->32)
+     R=   25.955 RL=   27.399 2grp=True  c=0 maxr=4 A=[4,3]_[4,3]_[8,22] (5041->130841)
+     R=   25.250 RL=   27.985 2grp=True  c=0 maxr=4 A=[4,2]_[4,3]_[8,22] (1880->47470)
+     R=   23.647 RL=   30.758 2grp=True  c=0 maxr=4 A=[8,22]_[8,22] (334->7898)
+     R=   21.805 RL=   23.000 2grp=True  c=0 maxr=4 A=[8,22]_[8,35] (379->8264)
+     R=   20.508 RL=   22.368 2grp=True  c=0 maxr=4 A=[4,1]_[4,3]_[8,22] (472->9680)
+     R=   20.508 RL=   22.368 2grp=False c=0 maxr=4 A=[4,3]_[4,5]_[8,22] (472->9680)
+     R=   20.393 RL=   23.000 2grp=True  c=0 maxr=4 A=[8,11]_[8,22] (219->4466)
+     R=   20.393 RL=   23.000 2grp=True  c=0 maxr=4 A=[8,15]_[8,22] (219->4466)
+     R=   20.393 RL=   23.000 2grp=True  c=0 maxr=4 A=[8,22]_[8,26] (219->4466)
+     R=   20.393 RL=   23.000 2grp=True  c=0 maxr=4 A=[8,22]_[8,29] (219->4466)
+     R=   20.393 RL=   23.000 2grp=True  c=0 maxr=4 A=[8,9]_[8,22] (219->4466)
+  highest R with A NOT a 2-group:
+     R=   20.508 RL=   22.368 c=0 maxr=4 A=[4,3]_[4,5]_[8,22] (472->9680)
+     R=   17.207 RL=   22.368 c=0 maxr=4 A=[4,2]_[4,5]_[8,22] (116->1996)
+     R=   16.000 RL=   16.000 c=0 maxr=4 A=[16,1298] (1->16)
+     R=   15.226 RL=   19.000 c=0 maxr=4 A=[4,3]_[12,242] (31->472)
+     R=   15.226 RL=   19.000 c=0 maxr=4 A=[4,3]_[4,4]_[8,22] (31->472)
+     R=   15.226 RL=   19.000 c=0 maxr=4 A=[8,22]_[8,24] (31->472)
+     R=   15.226 RL=   19.000 c=0 maxr=4 A=[8,22]_[8,41] (31->472)
+     R=   15.226 RL=   19.000 c=0 maxr=4 A=[8,22]_[8,44] (31->472)
+
+=== n=19: 15727 combos (10839 with (2,1)-free A) ===
+  max block r=1                    n=  4142 min=   2.000 med=   3.000 max=     6.077
+  max block r=2                    n=  5226 min=   2.000 med=   5.000 max=    16.079
+  max block r=3+                   n=  1147 min=   2.000 med=   7.667 max=    20.508
+  no C2-quot block                 n=   324 min=   1.000 med=   1.000 max=     1.250
+  R == 1: 323 (all blocks C2-quotient-free: True)
+  1 < R < 2: 1 (all blocks C2-quotient-free: True)
+     R=1.2500 RL=1.4706 A=[8,12]_[9,23] (4 cls)
+  highest R (all X):
+     R=   20.508 RL=   22.368 2grp=False c=0 maxr=4 A=[4,3]_[5,2]_[8,22] (472->9680)
+     R=   20.508 RL=   22.368 2grp=False c=0 maxr=4 A=[4,3]_[5,3]_[8,22] (472->9680)
+     R=   20.508 RL=   22.368 2grp=False c=0 maxr=4 A=[4,3]_[5,5]_[8,22] (472->9680)
+     R=   20.508 RL=   22.368 2grp=False c=0 maxr=4 A=[3,2]_[6,13]_[8,22] (472->9680)
+     R=   20.183 RL=   21.560 2grp=False c=0 maxr=4 A=[3,2]_[6,11]_[8,22] (503->10152)
+     R=   20.183 RL=   21.560 2grp=False c=0 maxr=4 A=[3,2]_[6,3]_[8,22] (503->10152)
+     R=   18.811 RL=   21.065 2grp=False c=0 maxr=4 A=[3,2]_[6,9]_[8,22] (302->5681)
+     R=   17.207 RL=   22.368 2grp=False c=0 maxr=4 A=[4,2]_[5,2]_[8,22] (116->1996)
+     R=   17.207 RL=   22.368 2grp=False c=0 maxr=4 A=[4,2]_[5,3]_[8,22] (116->1996)
+     R=   17.207 RL=   22.368 2grp=False c=0 maxr=4 A=[4,2]_[5,5]_[8,22] (116->1996)
+     R=   16.079 RL=   14.988 2grp=False c=0 maxr=2 A=[3,2]_[4,3]_[4,3]_[6,11] (7226->116186)
+     R=   16.079 RL=   14.988 2grp=False c=0 maxr=2 A=[3,2]_[4,3]_[4,3]_[6,3] (7226->116186)
+  highest R with A NOT a 2-group:
+     R=   20.508 RL=   22.368 c=0 maxr=4 A=[4,3]_[5,2]_[8,22] (472->9680)
+     R=   20.508 RL=   22.368 c=0 maxr=4 A=[4,3]_[5,3]_[8,22] (472->9680)
+     R=   20.508 RL=   22.368 c=0 maxr=4 A=[4,3]_[5,5]_[8,22] (472->9680)
+     R=   20.508 RL=   22.368 c=0 maxr=4 A=[3,2]_[6,13]_[8,22] (472->9680)
+     R=   20.183 RL=   21.560 c=0 maxr=4 A=[3,2]_[6,11]_[8,22] (503->10152)
+     R=   20.183 RL=   21.560 c=0 maxr=4 A=[3,2]_[6,3]_[8,22] (503->10152)
+     R=   18.811 RL=   21.065 c=0 maxr=4 A=[3,2]_[6,9]_[8,22] (302->5681)
+     R=   17.207 RL=   22.368 c=0 maxr=4 A=[4,2]_[5,2]_[8,22] (116->1996)
+
+=== n=20: 36447 combos (23836 with (2,1)-free A) ===
+  max block r=1                    n=  8373 min=   2.000 med=   3.000 max=     6.633
+  max block r=2                    n= 12372 min=   2.000 med=   5.000 max=    21.864
+  max block r=3+                   n=  2542 min=   2.000 med=   8.500 max=    27.080
+  no C2-quot block                 n=   549 min=   1.000 med=   1.000 max=     1.200
+  R == 1: 548 (all blocks C2-quotient-free: True)
+  1 < R < 2: 1 (all blocks C2-quotient-free: True)
+     R=1.2000 RL=1.0497 A=[9,23]_[9,23] (5 cls)
+  highest R (all X):
+     R=   27.080 RL=   27.985 2grp=False c=0 maxr=4 A=[4,3]_[6,11]_[8,22] (9208->249352)
+     R=   27.080 RL=   27.985 2grp=False c=0 maxr=4 A=[4,3]_[6,3]_[8,22] (9208->249352)
+     R=   26.821 RL=   27.399 2grp=False c=0 maxr=4 A=[4,3]_[6,13]_[8,22] (9492->254588)
+     R=   26.413 RL=   27.985 2grp=False c=0 maxr=4 A=[4,3]_[6,9]_[8,22] (4938->130426)
+     R=   25.465 RL=   26.599 2grp=False c=0 maxr=4 A=[3,2]_[3,2]_[4,3]_[8,22] (5882->149786)
+     R=   25.250 RL=   27.985 2grp=False c=0 maxr=4 A=[4,2]_[6,11]_[8,22] (1880->47470)
+     R=   25.250 RL=   27.985 2grp=False c=0 maxr=4 A=[4,2]_[6,13]_[8,22] (1880->47470)
+     R=   25.250 RL=   27.985 2grp=False c=0 maxr=4 A=[4,2]_[6,3]_[8,22] (1880->47470)
+     R=   23.818 RL=   27.985 2grp=False c=0 maxr=4 A=[4,2]_[6,9]_[8,22] (1061->25271)
+     R=   22.632 RL=   26.599 2grp=False c=0 maxr=4 A=[3,2]_[3,2]_[4,2]_[8,22] (1293->29263)
+     R=   21.864 RL=   21.415 2grp=False c=0 maxr=2 A=[4,3]_[4,3]_[4,3]_[6,11] (39457->862700)
+     R=   21.864 RL=   21.415 2grp=False c=0 maxr=2 A=[4,3]_[4,3]_[4,3]_[6,3] (39457->862700)
+  highest R with A NOT a 2-group:
+     R=   27.080 RL=   27.985 c=0 maxr=4 A=[4,3]_[6,11]_[8,22] (9208->249352)
+     R=   27.080 RL=   27.985 c=0 maxr=4 A=[4,3]_[6,3]_[8,22] (9208->249352)
+     R=   26.821 RL=   27.399 c=0 maxr=4 A=[4,3]_[6,13]_[8,22] (9492->254588)
+     R=   26.413 RL=   27.985 c=0 maxr=4 A=[4,3]_[6,9]_[8,22] (4938->130426)
+     R=   25.465 RL=   26.599 c=0 maxr=4 A=[3,2]_[3,2]_[4,3]_[8,22] (5882->149786)
+     R=   25.250 RL=   27.985 c=0 maxr=4 A=[4,2]_[6,11]_[8,22] (1880->47470)
+     R=   25.250 RL=   27.985 c=0 maxr=4 A=[4,2]_[6,13]_[8,22] (1880->47470)
+     R=   25.250 RL=   27.985 c=0 maxr=4 A=[4,2]_[6,3]_[8,22] (1880->47470)
+
+=== n=21: 51455 combos (35728 with (2,1)-free A) ===
+  max block r=1                    n= 11755 min=   2.000 med=   3.000 max=     7.292
+  max block r=2                    n= 17541 min=   2.000 med=   5.000 max=    28.849
+  max block r=3+                   n=  5727 min=   2.000 med=   8.143 max=    36.448
+  no C2-quot block                 n=   705 min=   1.000 med=   1.000 max=     1.222
+  R == 1: 703 (all blocks C2-quotient-free: True)
+  1 < R < 2: 2 (all blocks C2-quotient-free: True)
+     R=1.1026 RL=1.0830 A=[3,1]_[8,32]_[8,32] (39 cls)
+     R=1.2222 RL=1.4528 A=[3,1]_[8,12]_[8,12] (9 cls)
+  highest R (all X):
+     R=   36.448 RL=   39.064 2grp=False c=0 maxr=4 A=[3,2]_[8,22]_[8,22] (7898->287867)
+     R=   34.812 RL=   35.295 2grp=False c=0 maxr=4 A=[3,2]_[4,3]_[4,3]_[8,22] (130841->4554864)
+     R=   34.065 RL=   35.972 2grp=False c=0 maxr=4 A=[3,2]_[4,2]_[4,3]_[8,22] (47470->1617062)
+     R=   33.000 RL=   33.000 2grp=False c=0 maxr=5 A=[3,2]_[16,1330] (32->1056)
+     R=   32.000 RL=   32.000 2grp=False c=0 maxr=5 A=[3,1]_[16,1330] (1->32)
+     R=   30.543 RL=   35.972 2grp=False c=0 maxr=4 A=[3,2]_[4,2]_[4,2]_[8,22] (5130->156684)
+     R=   28.849 RL=   29.615 2grp=False c=0 maxr=2 A=[3,2]_[4,2]_[4,3]_[4,3]_[4,3] (168412->4858548)
+     R=   28.795 RL=   27.413 2grp=False c=0 maxr=2 A=[3,2]_[4,3]_[4,3]_[4,3]_[4,3] (250965->7226448)
+     R=   28.200 RL=   33.000 2grp=False c=0 maxr=5 A=[3,2]_[16,784] (20->564)
+     R=   28.200 RL=   33.000 2grp=False c=0 maxr=5 A=[3,2]_[16,793] (20->564)
+     R=   27.831 RL=   28.565 2grp=False c=0 maxr=4 A=[3,2]_[8,22]_[8,35] (8264->229992)
+     R=   27.339 RL=   31.050 2grp=False c=0 maxr=2 A=[3,2]_[4,2]_[4,2]_[4,3]_[4,3] (48539->1327018)
+  highest R with A NOT a 2-group:
+     R=   36.448 RL=   39.064 c=0 maxr=4 A=[3,2]_[8,22]_[8,22] (7898->287867)
+     R=   34.812 RL=   35.295 c=0 maxr=4 A=[3,2]_[4,3]_[4,3]_[8,22] (130841->4554864)
+     R=   34.065 RL=   35.972 c=0 maxr=4 A=[3,2]_[4,2]_[4,3]_[8,22] (47470->1617062)
+     R=   33.000 RL=   33.000 c=0 maxr=5 A=[3,2]_[16,1330] (32->1056)
+     R=   32.000 RL=   32.000 c=0 maxr=5 A=[3,1]_[16,1330] (1->32)
+     R=   30.543 RL=   35.972 c=0 maxr=4 A=[3,2]_[4,2]_[4,2]_[8,22] (5130->156684)
+     R=   28.849 RL=   29.615 c=0 maxr=2 A=[3,2]_[4,2]_[4,3]_[4,3]_[4,3] (168412->4858548)
+     R=   28.795 RL=   27.413 c=0 maxr=2 A=[3,2]_[4,3]_[4,3]_[4,3]_[4,3] (250965->7226448)
+
+=== n=22: 118882 combos (82435 with (2,1)-free A) ===
+  max block r=1                    n= 21363 min=   2.000 med=   3.000 max=     7.838
+  max block r=1 / 2-group A        n=     4 min=   3.000 med=   5.468 max=     6.462
+  max block r=2                    n= 40624 min=   2.000 med=   5.286 max=    28.849
+  max block r=2 / 2-group A        n=  1413 min=   3.500 med=   6.455 max=    39.499
+  max block r=3+                   n= 13716 min=   2.000 med=   8.909 max=    36.448
+  max block r=3+ / 2-group A       n=  4198 min=   3.500 med=  10.400 max=    52.749
+  no C2-quot block                 n=  1117 min=   1.000 med=   1.000 max=     1.250
+  R == 1: 1109 (all blocks C2-quotient-free: True)
+  1 < R < 2: 8 (all blocks C2-quotient-free: True)
+     R=1.0680 RL=1.0651 A=[4,4]_[8,32]_[8,32] (147 cls)
+     R=1.0833 RL=1.0830 A=[8,32]_[12,271] (24 cls)
+     R=1.0857 RL=1.0830 A=[8,32]_[12,144] (35 cls)
+     R=1.2000 RL=1.4528 A=[3,1]_[8,12]_[9,23] (10 cls)
+     R=1.2143 RL=1.4053 A=[4,4]_[8,12]_[8,12] (14 cls)
+     R=1.2500 RL=1.4706 A=[8,12]_[12,122] (4 cls)
+     R=1.2500 RL=1.4706 A=[8,12]_[12,232] (4 cls)
+     R=1.2500 RL=1.4706 A=[8,12]_[12,57] (4 cls)
+  highest R (all X):
+     R=   52.749 RL=   67.000 2grp=True  c=0 maxr=6 A=[4,3]_[16,1547] (235->12396)
+     R=   49.967 RL=   50.897 2grp=True  c=0 maxr=4 A=[4,3]_[8,22]_[8,22] (280019->13991770)
+     R=   47.756 RL=   50.945 2grp=True  c=0 maxr=4 A=[4,2]_[8,22]_[8,22] (52309->2498051)
+     R=   46.037 RL=   45.494 2grp=True  c=0 maxr=4 A=[4,3]_[4,3]_[4,3]_[8,22] (1564727->72035414)
+     R=   45.544 RL=   46.969 2grp=True  c=0 maxr=4 A=[4,2]_[4,3]_[4,3]_[8,22] (813586->37054057)
+     R=   44.325 RL=   67.000 2grp=True  c=0 maxr=6 A=[4,3]_[16,1083] (154->6826)
+     R=   44.325 RL=   67.000 2grp=True  c=0 maxr=6 A=[4,3]_[16,1084] (154->6826)
+     R=   43.810 RL=   47.683 2grp=True  c=0 maxr=4 A=[4,2]_[4,2]_[4,3]_[8,22] (151554->6639636)
+     R=   39.499 RL=   39.206 2grp=True  c=0 maxr=2 A=[4,2]_[4,3]_[4,3]_[4,3]_[4,3] (1311122->51788644)
+     R=   39.188 RL=   35.916 2grp=True  c=0 maxr=2 A=[4,3]_[4,3]_[4,3]_[4,3]_[4,3] (1604827->62890449)
+     R=   38.471 RL=   41.523 2grp=True  c=0 maxr=2 A=[4,2]_[4,2]_[4,3]_[4,3]_[4,3] (465813->17920259)
+     R=   38.466 RL=   47.683 2grp=True  c=0 maxr=4 A=[4,2]_[4,2]_[4,2]_[8,22] (11075->426012)
+  highest R with A NOT a 2-group:
+     R=   36.448 RL=   39.064 c=0 maxr=4 A=[4,5]_[8,22]_[8,22] (7898->287867)
+     R=   34.812 RL=   35.295 c=0 maxr=4 A=[4,3]_[4,3]_[4,5]_[8,22] (130841->4554864)
+     R=   34.065 RL=   35.972 c=0 maxr=4 A=[4,2]_[4,3]_[4,5]_[8,22] (47470->1617062)
+     R=   33.000 RL=   33.000 c=0 maxr=5 A=[4,5]_[16,1330] (32->1056)
+     R=   32.000 RL=   32.000 c=0 maxr=5 A=[4,4]_[16,1330] (1->32)
+     R=   30.543 RL=   35.972 c=0 maxr=4 A=[4,2]_[4,2]_[4,5]_[8,22] (5130->156684)
+     R=   28.849 RL=   29.615 c=0 maxr=2 A=[4,2]_[4,3]_[4,3]_[4,3]_[4,5] (168412->4858548)
+     R=   28.795 RL=   27.413 c=0 maxr=2 A=[4,3]_[4,3]_[4,3]_[4,3]_[4,5] (250965->7226448)
+
+=== n=23: 170119 combos (118664 with (2,1)-free A) ===
+  max block r=1                    n= 36363 min=   2.000 med=   3.000 max=     8.297
+  max block r=2                    n= 61518 min=   2.000 med=   5.526 max=    29.961
+  max block r=3+                   n= 19094 min=   2.000 med=   9.000 max=    36.448
+  no C2-quot block                 n=  1689 min=   1.000 med=   1.000 max=     1.250
+  R == 1: 1680 (all blocks C2-quotient-free: True)
+  1 < R < 2: 9 (all blocks C2-quotient-free: True)
+     R=1.1053 RL=1.0830 A=[5,1]_[8,32]_[8,32] (19 cls)
+     R=1.1053 RL=1.0830 A=[5,4]_[8,32]_[8,32] (19 cls)
+     R=1.1765 RL=1.4053 A=[4,4]_[8,12]_[9,23] (17 cls)
+     R=1.1818 RL=1.0495 A=[3,1]_[9,23]_[9,23] (11 cls)
+     R=1.2000 RL=1.0497 A=[9,23]_[12,122] (5 cls)
+     R=1.2000 RL=1.0497 A=[9,23]_[12,232] (5 cls)
+     R=1.2500 RL=1.4706 A=[9,23]_[12,57] (4 cls)
+     R=1.2500 RL=1.4706 A=[5,1]_[8,12]_[8,12] (4 cls)
+     R=1.2500 RL=1.4706 A=[5,4]_[8,12]_[8,12] (4 cls)
+  highest R (all X):
+     R=   36.448 RL=   39.064 2grp=False c=0 maxr=4 A=[5,2]_[8,22]_[8,22] (7898->287867)
+     R=   36.448 RL=   39.064 2grp=False c=0 maxr=4 A=[5,5]_[8,22]_[8,22] (7898->287867)
+     R=   36.424 RL=   38.953 2grp=False c=0 maxr=4 A=[5,3]_[8,22]_[8,22] (7905->287930)
+     R=   35.242 RL=   35.295 2grp=False c=0 maxr=4 A=[3,2]_[4,3]_[6,13]_[8,22] (254588->8972180)
+     R=   35.146 RL=   34.562 2grp=False c=0 maxr=4 A=[3,2]_[4,3]_[6,11]_[8,22] (258560->9087360)
+     R=   35.146 RL=   34.562 2grp=False c=0 maxr=4 A=[3,2]_[4,3]_[6,3]_[8,22] (258560->9087360)
+     R=   34.812 RL=   35.295 2grp=False c=0 maxr=4 A=[4,3]_[4,3]_[5,2]_[8,22] (130841->4554864)
+     R=   34.812 RL=   35.295 2grp=False c=0 maxr=4 A=[4,3]_[4,3]_[5,5]_[8,22] (130841->4554864)
+     R=   34.766 RL=   35.157 2grp=False c=0 maxr=4 A=[4,3]_[4,3]_[5,3]_[8,22] (131187->4560856)
+     R=   34.441 RL=   33.575 2grp=False c=0 maxr=4 A=[3,2]_[4,3]_[6,9]_[8,22] (139634->4809170)
+     R=   34.065 RL=   35.972 2grp=False c=0 maxr=4 A=[4,2]_[4,3]_[5,2]_[8,22] (47470->1617062)
+     R=   34.065 RL=   35.972 2grp=False c=0 maxr=4 A=[4,2]_[4,3]_[5,3]_[8,22] (47470->1617062)
+  highest R with A NOT a 2-group:
+     R=   36.448 RL=   39.064 c=0 maxr=4 A=[5,2]_[8,22]_[8,22] (7898->287867)
+     R=   36.448 RL=   39.064 c=0 maxr=4 A=[5,5]_[8,22]_[8,22] (7898->287867)
+     R=   36.424 RL=   38.953 c=0 maxr=4 A=[5,3]_[8,22]_[8,22] (7905->287930)
+     R=   35.242 RL=   35.295 c=0 maxr=4 A=[3,2]_[4,3]_[6,13]_[8,22] (254588->8972180)
+     R=   35.146 RL=   34.562 c=0 maxr=4 A=[3,2]_[4,3]_[6,11]_[8,22] (258560->9087360)
+     R=   35.146 RL=   34.562 c=0 maxr=4 A=[3,2]_[4,3]_[6,3]_[8,22] (258560->9087360)
+     R=   34.812 RL=   35.295 c=0 maxr=4 A=[4,3]_[4,3]_[5,2]_[8,22] (130841->4554864)
+     R=   34.812 RL=   35.295 c=0 maxr=4 A=[4,3]_[4,3]_[5,5]_[8,22] (130841->4554864)

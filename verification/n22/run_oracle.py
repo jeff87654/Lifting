@@ -2,7 +2,7 @@
 
 Usage: python run_oracle.py --tree <dir with 22/<partition>/<combo>.g>
                             [--workers 3] [--timeout 7200] [--only COMBO]
-                            [--out oracle_results.jsonl]
+                            [--out oracle_results.jsonl] [--sample sample.json]
 
 Per combo, GAP computes ConjugacyClassesSubgroups(P) for P = the product of
 the block groups, keeps the subdirect classes, and counts N-classes with
@@ -78,9 +78,10 @@ def main():
     ap.add_argument("--mem", default="8g", help="GAP -o heap cap")
     ap.add_argument("--only")
     ap.add_argument("--out", default="oracle_results.jsonl")
+    ap.add_argument("--sample", default="sample.json", help="job list (JSON), relative to this folder")
     a = ap.parse_args()
     (HERE / "logs").mkdir(exist_ok=True)
-    jobs = json.load(open(HERE / "sample.json"))
+    jobs = json.load(open(HERE / a.sample))
     done = set()
     if (HERE / a.out).exists():
         for l in open(HERE / a.out):

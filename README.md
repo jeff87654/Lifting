@@ -124,6 +124,11 @@ cover them as for smaller `n`, applied to the headers. In addition:
   combos a brute-force GAP subgroup lattice matched both counts exactly. The
   other 31 were too large to finish and nothing disagreed. See
   [`verification/n23/`](verification/n23/README.md).
+* **A × C2 ratio check (`n = 4..23`).** Every combo `[2,1] ∪ A` is compared
+  with `A` two degrees lower, using exact identities between their class
+  counts and labelled sums. None of these identities fails for any of the
+  416,849 pairs, and every unusually low or high ratio is explained by the
+  block structure. See [`verification/axc2_ratio/`](verification/axc2_ratio/README.md).
 * **Labelled consistency.** For each `n`, the class-size sums `L_FPF(m)`,
   `m ≤ n`, from the published headers give `L(n) = Σ_m C(n,m) · L_FPF(m)`.
   This matches A005432 exactly for every `n ≤ 18` and gives the `n = 22`, `23`
@@ -340,6 +345,8 @@ Orchestration
   per-combo results).
 - `verification/n23/`: the brute-force `n = 23` sample (scripts, sample and
   per-combo results).
+- `verification/axc2_ratio/`: the A × C2 ratio check over the published
+  counts (`n = 4..23`) and the brute-force runs on its outliers.
 - `auto_snapshot.py`: development helper that auto-commits edits.
 
 Engines

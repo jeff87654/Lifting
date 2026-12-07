@@ -23,10 +23,10 @@ The sample is seeded (`random.seed(23)`) and drawn from these strata:
 * `odd1+2grp-cluster` (12): one block of odd degree next to a cluster of at
   least two 2-groups of degree ≥ 4. Since 23 is odd, no `n = 23` combo is
   made only of 2-groups, so this is where 2-group glue lives at `n = 23`;
-* `AxC2-ratio-outlier` (8): combos `[2,1] ∪ A` whose class count is less than
-  twice that of `A` at `n = 21`. These are the combos where `A` has blocks like
-  `SL(2,3)` (`[8,12]`, `[8,32]`, `[9,23]`) that have no `C_2` quotient but have
-  a central `C_2`.
+* `AxC2-ratio-outlier` (8): 8 of the 9 combos `[2,1] ∪ A` whose class count is
+  strictly between one and two times that of `A` at `n = 21`. In these, `A`
+  has blocks like `SL(2,3)` (`[8,12]`, `[8,32]`, `[9,23]`) that have no `C_2`
+  quotient but map onto a group with a central `C_2`. See [`../axc2_ratio/`](../axc2_ratio/README.md).
 
 ## Method (`oracle.g.tmpl`, `run_oracle.py`)
 

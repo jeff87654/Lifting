@@ -1,0 +1,72 @@
+[
+ {
+  "stratum": "AxC2-ratio-outlier",
+  "part": "[12,8,2]",
+  "combo": "[2,1]_[8,12]_[12,57]",
+  "k": 5,
+  "P": 0
+ },
+ {
+  "stratum": "AxC2-ratio-outlier",
+  "part": "[12,8,2]",
+  "combo": "[2,1]_[8,12]_[12,122]",
+  "k": 5,
+  "P": 0
+ },
+ {
+  "stratum": "AxC2-ratio-outlier",
+  "part": "[12,8,2]",
+  "combo": "[2,1]_[8,12]_[12,232]",
+  "k": 5,
+  "P": 0
+ },
+ {
+  "stratum": "AxC2-ratio-outlier",
+  "part": "[9,8,3,2]",
+  "combo": "[2,1]_[3,1]_[8,12]_[9,23]",
+  "k": 12,
+  "P": 0
+ },
+ {
+  "stratum": "AxC2-ratio-outlier",
+  "part": "[8,8,4,2]",
+  "combo": "[2,1]_[4,4]_[8,12]_[8,12]",
+  "k": 17,
+  "P": 0
+ },
+ {
+  "stratum": "AxC2-ratio-outlier",
+  "part": "[12,8,2]",
+  "combo": "[2,1]_[8,32]_[12,271]",
+  "k": 26,
+  "P": 0
+ },
+ {
+  "stratum": "AxC2-ratio-outlier",
+  "part": "[12,8,2]",
+  "combo": "[2,1]_[8,32]_[12,144]",
+  "k": 38,
+  "P": 0
+ },
+ {
+  "stratum": "AxC2-ratio-outlier",
+  "part": "[8,8,4,2]",
+  "combo": "[2,1]_[4,4]_[8,32]_[8,32]",
+  "k": 157,
+  "P": 0
+ },
+ {
+  "stratum": "AxC2-ratio-outlier",
+  "part": "[16,4,2]",
+  "combo": "[2,1]_[4,4]_[16,1330]",
+  "k": 32,
+  "P": 0
+ },
+ {
+  "stratum": "AxC2-ratio-outlier",
+  "part": "[16,4,2]",
+  "combo": "[2,1]_[4,5]_[16,1330]",
+  "k": 1056,
+  "P": 0
+ }
+]

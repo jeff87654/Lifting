@@ -260,3 +260,6 @@ profile_wreath_work/
 !verification/n22/*.jsonl
 !verification/n23/run_oracle.py
 !verification/n23/*.jsonl
+# A x C2 ratio check (published 2026-12).
+!verification/axc2_ratio/*.txt
+!verification/axc2_ratio/*.jsonl
