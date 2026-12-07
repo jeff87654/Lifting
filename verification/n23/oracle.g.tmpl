@@ -1,0 +1,144 @@
+# Independent brute-force oracle for one degree-n combo file.
+# Placeholders: __LOG__ __COMBO_FILE__ __N__ __SPEC__
+LogTo("__LOG__");
+SizeScreen([4096, 100]);
+n := __N__;
+spec := __SPEC__;
+
+Proj := function(H, b)
+  return Group(List(GeneratorsOfGroup(H), g -> RestrictedPerm(g, b)), ());
+end;
+
+# ---- load the published representatives ----
+stream := InputTextFile("__COMBO_FILE__");
+gensl := [];
+while true do
+  line := ReadLine(stream);
+  if line = fail then break; fi;
+  line := Chomp(line);
+  if Length(line) = 0 or line[1] = '#' then continue; fi;
+  while Length(line) > 0 and line[Length(line)] = '\\' do
+    nxt := ReadLine(stream); if nxt = fail then break; fi;
+    line := Concatenation(line{[1..Length(line)-1]}, Chomp(nxt));
+  od;
+  Add(gensl, EvalString(line));
+od;
+CloseStream(stream);
+groups := List(gensl, g -> Group(g, ()));
+Print("loaded ", Length(groups), "\n");
+
+# ---- P = product of the block groups, as laid out in the file ----
+blocks := List(Orbits(groups[1], [1..n]), Set);
+Sort(blocks);
+proj := List(blocks, b -> Proj(groups[1], b));
+species := List([1..Length(blocks)], i ->
+  [Length(blocks[i]), TransitiveIdentification(Action(proj[i], blocks[i]))]);
+if SortedList(species) <> SortedList(spec) then
+  Print("RESULT_ERR species mismatch ", species, " vs ", spec, "\n");
+  LogTo(); QUIT_GAP(1);
+fi;
+P := Group(Concatenation(List(proj, GeneratorsOfGroup)), ());
+if Size(P) <> Product(proj, Size) then Print("RESULT_ERR P not direct\n"); LogTo(); QUIT_GAP(1); fi;
+
+# every file group: same orbits, projection = the block group exactly
+same_layout := true; bad_species := 0;
+for H in groups do
+  if List(Orbits(H, [1..n]), Set) <> blocks and SortedList(List(Orbits(H,[1..n]),Set)) <> blocks then
+    bad_species := bad_species + 1; continue;
+  fi;
+  for i in [1..Length(blocks)] do
+    Q := Proj(H, blocks[i]);
+    if Q <> proj[i] then
+      same_layout := false;
+      if [Length(blocks[i]), TransitiveIdentification(Action(Q, blocks[i]))] <> species[i] then
+        bad_species := bad_species + 1;
+      fi;
+    fi;
+  od;
+od;
+Print("same_layout=", same_layout, " bad_species=", bad_species, "\n");
+
+# ---- W = orbit-partition stabiliser, N = N_W(P) = N_{S_n}(P) ----
+genW := [];
+for b in blocks do Append(genW, GeneratorsOfGroup(SymmetricGroup(b))); od;
+for i in [1..Length(blocks)] do
+  for j in [i+1..Length(blocks)] do
+    if Length(blocks[i]) = Length(blocks[j]) then
+      sw := [1..n];
+      for k in [1..Length(blocks[i])] do
+        sw[blocks[i][k]] := blocks[j][k]; sw[blocks[j][k]] := blocks[i][k];
+      od;
+      Add(genW, PermList(sw));
+    fi;
+  od;
+od;
+W := Group(genW);
+t0 := Runtime();
+N := Normalizer(W, P);
+Print("|P|=", Size(P), " |N|=", Size(N), " (", Runtime()-t0, " ms)\n");
+
+# ---- brute force: P-classes of subgroups of P, keep subdirect ones ----
+t0 := Runtime();
+cls := ConjugacyClassesSubgroups(P);
+Print("P-classes: ", Length(cls), " (", Runtime()-t0, " ms)\n");
+t0 := Runtime();
+brute := 0; nsub := 0; nsubdirect_classes := 0;
+for c in cls do
+  H := Representative(c);
+  if ForAll([1..Length(blocks)], i -> Size(Proj(H, blocks[i])) = Size(proj[i])) then
+    nsubdirect_classes := nsubdirect_classes + 1;
+    nsub := nsub + Size(c);
+    brute := brute + Size(c) * Size(Normalizer(N, H)) / Size(N);
+  fi;
+od;
+brute_cs := Factorial(n) * nsub / Size(N);
+Print("brute: subdirect P-classes=", nsubdirect_classes, " subdirect subgroups=", nsub,
+      " N-classes=", brute, " class_sum=", brute_cs, " (", Runtime()-t0, " ms)\n");
+
+# ---- the file: labelled sum from normalisers, and RA dedup ----
+t0 := Runtime();
+if same_layout then G := N; else G := W; fi;
+CT := function(H)
+  return Collected(List(ConjugacyClasses(H), c ->
+           [CycleStructurePerm(Representative(c)), Size(c)]));
+end;
+keys := [];
+file_cs := 0;
+for idx in [1..Length(groups)] do
+  H := groups[idx];
+  nn := Size(Normalizer(G, H));
+  file_cs := file_cs + Factorial(n) / nn;
+  Add(keys, [String([Size(H), nn, AbelianInvariants(H), Size(Centre(H)),
+                     Size(DerivedSubgroup(H)), CT(H)]), idx]);
+od;
+Sort(keys);
+parent := [1..Length(groups)];
+Find := function(x) while parent[x] <> x do parent[x] := parent[parent[x]]; x := parent[x]; od; return x; end;
+n_ra := 0; maxb := 0;
+i := 1;
+while i <= Length(keys) do
+  j := i;
+  while j < Length(keys) and keys[j+1][1] = keys[i][1] do j := j + 1; od;
+  b := List(keys{[i..j]}, x -> x[2]);
+  maxb := Maximum(maxb, Length(b));
+  for a in [1..Length(b)-1] do
+    for c in [a+1..Length(b)] do
+      if Find(b[a]) = Find(b[c]) then continue; fi;
+      n_ra := n_ra + 1;
+      if RepresentativeAction(G, groups[b[a]], groups[b[c]]) <> fail then
+        parent[Find(b[c])] := Find(b[a]);
+        Print("DUPLICATE ", b[a], " ", b[c], "\n");
+      fi;
+    od;
+  od;
+  i := j + 1;
+od;
+distinct := Length(Set([1..Length(groups)], Find));
+Print("file: RA calls=", n_ra, " max bucket=", maxb, " distinct=", distinct,
+      " (", Runtime()-t0, " ms)\n");
+
+Print("RESULT lines=", Length(groups), " distinct=", distinct, " brute=", brute,
+      " file_cs=", file_cs, " brute_cs=", brute_cs, " bad_species=", bad_species,
+      " same_layout=", same_layout, "\n");
+LogTo();
+QUIT;

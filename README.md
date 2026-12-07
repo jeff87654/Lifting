@@ -26,7 +26,7 @@ The `n = 22` and `n = 23` results are published here as per-combo counts
 | 20 | **104,994,596**     | 88,249,363      | new (this build)                        |
 | 21 | **245,393,739**     | 140,399,143     | new (this build)                        |
 | 22 | **1,897,942,692**   | 1,652,548,953   | new (two builds agree, partial recheck)  |
-| 23 | **4,778,140,665**   | 2,880,197,973   | new (one build)                         |
+| 23 | **4,778,140,665**   | 2,880,197,973   | new (two builds agree on totals)         |
 
 `FPF(n)` is the number of conjugacy classes of subgroups of `S_n` with no
 fixed point. Every class of `S_{n-1}` gives a class of `S_n` fixing the
@@ -112,11 +112,18 @@ cover them as for smaller `n`, applied to the headers. In addition:
   engine matched. These cover 360,959,341 classes, or 21.8% of `FPF(22)`.
   Both the class counts and the labelled sums matched exactly, and nothing
   disagreed.
-* **`n = 23`: one build.** `n = 23` has been built once, by the same
-  campaign as the published `n = 22` (finished 2026-08-02). Its total was
+* **`n = 23`: two builds, totals only.** `n = 23` was first built by the
+  same campaign as the published `n = 22` (finished 2026-08-02). Its total was
   re-counted by the scheduler from the output tree and by an independent
-  header sum, and they agree exactly. No second build of `n = 23` exists
-  yet, so treat `a(23)` as less firmly established than `a(22)`.
+  header sum, and they agree exactly. A second build from scratch of
+  `n = 2..23` (August 2026), by a later version of the pipeline that sends
+  most `[2,1]`-containing combos through the C2-tower engine, gave the same
+  `FPF(23)` and `L_FPF(23)`. Its tree was not kept, so the two builds agree on
+  totals, not combo by combo.
+* **`n = 23`: brute-force sample (December 2026).** In 35 of 66 sampled
+  combos a brute-force GAP subgroup lattice matched both counts exactly. The
+  other 31 were too large to finish and nothing disagreed. See
+  [`verification/n23/`](verification/n23/README.md).
 * **Labelled consistency.** For each `n`, the class-size sums `L_FPF(m)`,
   `m ≤ n`, from the published headers give `L(n) = Σ_m C(n,m) · L_FPF(m)`.
   This matches A005432 exactly for every `n ≤ 18` and gives the `n = 22`, `23`
@@ -330,6 +337,8 @@ Orchestration
   independent block-wreath normaliser check.
 - `verify_outputs.py`: verifier for the published data (above).
 - `verification/n22/`: the independent `n = 22` recheck (scripts, sample and
+  per-combo results).
+- `verification/n23/`: the brute-force `n = 23` sample (scripts, sample and
   per-combo results).
 - `auto_snapshot.py`: development helper that auto-commits edits.
 

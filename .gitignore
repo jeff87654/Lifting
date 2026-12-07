@@ -258,3 +258,5 @@ profile_wreath_work/
 !run_c2_tower_path.py
 !verification/n22/run_oracle.py
 !verification/n22/*.jsonl
+!verification/n23/run_oracle.py
+!verification/n23/*.jsonl
